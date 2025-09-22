@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm: Check Number</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <h1>Algorithm: Check Number</h1>
+  <p>Enter a number:</p>
+
+  <input type="number" id="cn_num" placeholder="Enter a number">
+  <button onclick="checkNumber()">Check</button>
+
+  <div id="cn_result" class="result"></div>
+
+  <p><a href="index.html">← Back to Index</a></p>
+
+  <script>
+    function checkNumber() {
+      const n = parseFloat(document.getElementById("cn_num").value);
+      const out = document.getElementById("cn_result");
+
+      if (isNaN(n)) {
+        out.textContent = "Please enter a number.";
+        return;
+      }
+
+      if (n > 0) out.textContent = "The number is positive.";
+      else if (n < 0) out.textContent = "The number is negative.";
+      else out.textContent = "The number is zero.";
+    }
+  </script>
+</body>
+</html>

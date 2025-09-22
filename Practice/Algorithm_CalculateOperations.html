@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm: Calculate Operations</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <h1>Algorithm: Calculate Operations</h1>
+  <p>Enter two numbers:</p>
+
+  <input type="number" id="co_num1" placeholder="First number">
+  <input type="number" id="co_num2" placeholder="Second number">
+  <button onclick="calculateOperations()">Calculate</button>
+
+  <div id="co_result" class="result"></div>
+
+  <p><a href="index.html">← Back to Index</a></p>
+
+  <script>
+    function calculateOperations() {
+      const n1 = parseFloat(document.getElementById("co_num1").value);
+      const n2 = parseFloat(document.getElementById("co_num2").value);
+      const out = document.getElementById("co_result");
+
+      if (isNaN(n1) || isNaN(n2)) {
+        out.textContent = "Please enter valid numbers.";
+        return;
+      }
+
+      const sum = n1 + n2;
+      const difference = n1 - n2;
+      const product = n1 * n2;
+      const division = n2 !== 0 ? n1 / n2 : "Cannot divide by zero.";
+
+      out.innerHTML =
+        `<p>Sum: ${sum}</p>
+         <p>Difference: ${difference}</p>
+         <p>Product: ${product}</p>
+         <p>Division: ${division}</p>`;
+    }
+  </script>
+</body>
+</html>

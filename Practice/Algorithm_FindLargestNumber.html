@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm: Find Largest Number</title>
+  <link rel="stylesheet" href="practice.css">
+</head>
+<body>
+  <h1>Algorithm: Find Largest Number</h1>
+  <p>Enter two numbers:</p>
+
+  <input type="number" id="fl_num1" placeholder="First number">
+  <input type="number" id="fl_num2" placeholder="Second number">
+  <button onclick="findLargest()">Find Largest</button>
+
+  <div id="fl_result" class="result"></div>
+
+  <p><a href="index.html">← Back to Index</a></p>
+
+  <script>
+    function findLargest() {
+      const n1 = parseFloat(document.getElementById("fl_num1").value);
+      const n2 = parseFloat(document.getElementById("fl_num2").value);
+      const out = document.getElementById("fl_result");
+
+      if (isNaN(n1) || isNaN(n2)) {
+        out.textContent = "Please enter both numbers.";
+        return;
+      }
+
+      if (n1 > n2) out.textContent = "The largest number is: " + n1;
+      else if (n2 > n1) out.textContent = "The largest number is: " + n2;
+      else out.textContent = "Both numbers are equal.";
+    }
+  </script>
+</body>
+</html>

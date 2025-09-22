@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Algorithm: Calculate Simple Interest</title>
+  <link rel="stylesheet" href="practice.css">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 40px;
+      text-align: center;
+    }
+
+    h1 {
+      color: #00735C;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      margin: 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+      width: 220px;
+    }
+
+    button {
+      background: #00735C;
+      color: white;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #00493A;
+    }
+
+    .result {
+      margin-top: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      color: #333;
+    }
+
+    .back-link {
+      margin-top: 30px;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Algorithm: Calculate Simple Interest</h1>
+  <p>Enter values to calculate simple interest:</p>
+
+  <input type="number" id="principal" placeholder="Principal Amount">
+  <input type="number" id="rate" placeholder="Rate of Interest (%)">
+  <input type="number" id="time" placeholder="Time (in years)">
+  <br>
+  <button onclick="calculateSimpleInterest()">Calculate Interest</button>
+
+  <div id="si_result" class="result"></div>
+
+  <a href="index.html" class="back-link">← Back to Index</a>
+
+  <script>
+    function calculateSimpleInterest() {
+      const principal = parseFloat(document.getElementById("principal").value);
+      const rate = parseFloat(document.getElementById("rate").value);
+      const time = parseFloat(document.getElementById("time").value);
+      const out = document.getElementById("si_result");
+
+      if (isNaN(principal) || isNaN(rate) || isNaN(time)) {
+        out.textContent = "Please enter valid values for all fields.";
+        return;
+      }
+
+      const simpleInterest = (principal * rate * time) / 100;
+      out.textContent = "Simple Interest: " + simpleInterest.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
